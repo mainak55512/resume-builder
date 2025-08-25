@@ -1,7 +1,7 @@
 
 # 📄 AI-Powered Resume Builder (Go + Groq + Pandoc)
 
-This project is a **resume generator** built in **Go** that takes a JSON input file with your details, enhances it using **Groq’s LLM API**, and outputs a professionally formatted **ATS-friendly Word resume**.
+This project is a **resume generator** built in **Go** that takes a YAML input file with your details, enhances it using **Groq’s LLM API**, and outputs a professionally formatted **ATS-friendly Word resume**.
 
 It:
 
@@ -39,7 +39,7 @@ It:
 ```
 .
 ├── main.go          # Main program
-├── input.json       # Input data for the resume
+├── input.yaml       # Input data for the resume
 ├── .env             # API key (not committed to Git)
 └── README.md
 ```
@@ -48,52 +48,42 @@ It:
 
 ## 📝 Input Format
 
-Create an `input.json` file like this:
+Create an `input.yaml` file like this:
 
-```json
-{
-  "name": "John Doe",
-  "contact": {
-    "mobile": "+91-9876543210",
-    "email": "john.doe@example.com",
-    "address": "Bangalore, India",
-    "github": "https://github.com/johndoe"
-  },
-  "experience": [
-    {
-      "company": "Tata Consultancy Services",
-      "start_month": "Aug",
-      "start_year": "2021",
-      "end_month": "Jul",
-      "end_year": "2023",
-      "currently_working": false,
-      "role": "ServiceNow Developer",
-      "location": "Kolkata",
-      "work_experiences": [
-        "Streamlined ITSM modules (Incident, Problem, Change)",
-        "Built dashboards and interfaces with UI Builder"
-      ]
-    }
-  ],
-  "project": {
-    "project_list": [
-      "Developed an e-commerce platform",
-      "Built an AI-powered chatbot for customer service"
-    ]
-  },
-  "skills": {
-    "skill_list": ["Go", "Python", "React", "SQL"]
-  },
-  "education": {
-    "education_list": [
-      {
-        "degree": "B.Tech in Computer Science",
-        "institute": "XYZ University",
-        "passing_year": "2021"
-      }
-    ]
-  }
-}
+```yaml
+name: John Doe
+contact:
+  mobile: +91-9876543210
+  email: john.doe@example.com
+  address: Bangalore, India
+  github: https://github.com/johndoe
+
+experience:
+  - company: Tata Consultancy Services
+    start_month: Aug
+    start_year: 2021
+    end_month: Jul
+    end_year: 2023
+    currently_working: false
+    role: ServiceNow Developer
+    location: Kolkata
+    work_experiences:
+      - Streamlined ITSM modules (Incident, Problem, Change)
+      - Built dashboards and interfaces with UI Builder
+
+project:
+  project_list:
+    - Developed an e-commerce platform
+    - Built an AI-powered chatbot for customer service
+
+skills:
+  skill_list: [Go, Python, React, SQL]
+
+education:
+  education_list:
+    - degree: B.Tech in Computer Science
+      institute: XYZ University
+      passing_year: 2021
 ```
 
 ---
@@ -142,52 +132,42 @@ Create an `input.json` file like this:
 
 ## 📑 Example Demo
 
-### ✅ Sample Input (`input.json`)
+### ✅ Sample Input (`input.yaml`)
 
-```json
-{
-  "name": "Alice Johnson",
-  "contact": {
-    "mobile": "+1-123-456-7890",
-    "email": "alice.johnson@example.com",
-    "address": "San Francisco, USA",
-    "github": "https://github.com/alicejohnson"
-  },
-  "experience": [
-    {
-      "company": "Tech Solutions Ltd",
-      "start_month": "Jan",
-      "start_year": "2020",
-      "end_month": "Dec",
-      "end_year": "2022",
-      "currently_working": false,
-      "role": "Backend Engineer",
-      "location": "Remote",
-      "work_experiences": [
-        "Developed APIs for payment processing",
-        "Optimized database queries for performance"
-      ]
-    }
-  ],
-  "project": {
-    "project_list": [
-      "Built a real-time analytics dashboard",
-      "Created a CI/CD pipeline using GitHub Actions"
-    ]
-  },
-  "skills": {
-    "skill_list": ["Go", "Docker", "PostgreSQL", "Kubernetes"]
-  },
-  "education": {
-    "education_list": [
-      {
-        "degree": "M.Sc in Software Engineering",
-        "institute": "Stanford University",
-        "passing_year": "2019"
-      }
-    ]
-  }
-}
+```yaml
+name: Alice Johnson
+contact:
+  mobile: +1-123-456-7890
+  email: alice.johnson@example.com
+  address: San Francisco, USA
+  github: https://github.com/alicejohnson
+
+experience:
+  - company: Tech Solutions Ltd
+    start_month: Jan
+    start_year: 2020
+    end_month: Dec
+    end_year: 2022
+    currently_working: false
+    role: Backend Engineer
+    location: Remote
+    work_experiences:
+      - Developed APIs for payment processing
+      - Optimized database queries for performance
+
+project:
+  project_list:
+    - Built a real-time analytics dashboard
+    - Created a CI/CD pipeline using GitHub Actions
+
+skills:
+  skill_list: [Go, Docker, PostgreSQL, Kubernetes]
+
+education:
+  education_list:
+    - degree: M.Sc in Software Engineering
+      institute: Stanford University
+      passing_year: 2019
 ```
 
 ---
@@ -248,4 +228,3 @@ Feel free to fork and submit a PR.
 
 This project is licensed under the **MIT License**.
 
----

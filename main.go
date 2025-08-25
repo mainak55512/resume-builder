@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/joho/godotenv"
+	"gopkg.in/yaml.v3"
 	"io"
 	"log"
 	"net/http"
@@ -18,66 +19,66 @@ type MDContent struct {
 }
 
 type ResumeDetails struct {
-	Name           string                   `json:"name"`
-	ContactDetails CandidateContact         `json:"contact"`
-	Experience     []ProfessionalExperience `json:"experience"`
-	Project        Project                  `json:"project"`
-	Skills         TechnicalSkills          `json:"skills"`
-	Education      EducationList            `json:"education"`
+	Name           string                   `json:"name" yaml:"name"`
+	ContactDetails CandidateContact         `json:"contact" yaml:"contact"`
+	Experience     []ProfessionalExperience `json:"experience" yaml:"experience"`
+	Project        Project                  `json:"project" yaml:"project"`
+	Skills         TechnicalSkills          `json:"skills" yaml:"skills"`
+	Education      EducationList            `json:"education" yaml:"education"`
 }
 
 type CandidateContact struct {
-	MobileNo     string `json:"mobile"`
-	EmailAddress string `json:"email"`
-	Location     string `json:"address"`
-	Github       string `json:"github"`
+	MobileNo     string `json:"mobile" yaml:"mobile"`
+	EmailAddress string `json:"email" yaml:"email"`
+	Location     string `json:"address" yaml:"address"`
+	Github       string `json:"github" yaml:"github"`
 }
 
 type ProfessionalExperience struct {
-	CompanyName      string   `json:"company"`
-	StartMonth       string   `json:"start_month"`
-	StartYear        string   `json:"start_year"`
-	EndMonth         string   `json:"end_month"`
-	EndYear          string   `json:"end_year"`
-	CurrentlyWorking bool     `json:"currently_working"`
-	Role             string   `json:"role"`
-	Location         string   `json:"location"`
-	Skills           []string `json:"work_experiences"`
+	CompanyName      string   `json:"company" yaml:"company"`
+	StartMonth       string   `json:"start_month" yaml:"start_month"`
+	StartYear        string   `json:"start_year" yaml:"start_year"`
+	EndMonth         string   `json:"end_month" yaml:"end_month"`
+	EndYear          string   `json:"end_year" yaml:"end_year"`
+	CurrentlyWorking bool     `json:"currently_working" yaml:"currently_working"`
+	Role             string   `json:"role" yaml:"role"`
+	Location         string   `json:"location" yaml:"location"`
+	Skills           []string `json:"work_experiences" yaml:"work_experiences"`
 }
 
 type Experience struct {
-	CompanyName    string   `json:"company_name"`
-	Duration       string   `json:"duration"`
-	ExperienceList []string `json:"experience_list"`
+	CompanyName    string   `json:"company_name" yaml:"company_name"`
+	Duration       string   `json:"duration" yaml:"duration"`
+	ExperienceList []string `json:"experience_list" yaml:"experience_list"`
 }
 
 type Project struct {
-	Project []string `json:"project_list"`
+	Project []string `json:"project_list" yaml:"project_list"`
 }
 
 type TechnicalSkills struct {
-	Skills []string `json:"skill_list"`
+	Skills []string `json:"skill_list" yaml:"skill_list"`
 }
 
 type EducationList struct {
-	List []Education `json:"education_list"`
+	List []Education `json:"education_list" yaml:"education_list"`
 }
 
 type Education struct {
-	Degree      string `json:"degree"`
-	Institute   string `json:"institute"`
-	PassingYear string `json:"passing_year"`
+	Degree      string `json:"degree" yaml:"degree"`
+	Institute   string `json:"institute" yaml:"institute"`
+	PassingYear string `json:"passing_year" yaml:"passing_year"`
 }
 
 type LLMRequest struct {
-	Experience []Experience `json:"experience"`
-	Projects   []string     `json:"projects"`
-	Skills     []string     `json:"skills"`
+	Experience []Experience `json:"experience" yaml:"experience"`
+	Projects   []string     `json:"projects" yaml:"projects"`
+	Skills     []string     `json:"skills" yaml:"skills"`
 }
 
 type LLMResponse struct {
-	Summary    string       `json:"summary"`
-	Experience []Experience `json:"experience"`
+	Summary    string       `json:"summary" yaml:"summary"`
+	Experience []Experience `json:"experience" yaml:"experience"`
 }
 
 func NewMDContent() MDContent {
@@ -164,11 +165,11 @@ func main() {
 	apiKey := os.Getenv("API_KEY")
 
 	var resumeData ResumeDetails
-	data, err := os.ReadFile("input.json")
+	data, err := os.ReadFile("input.yaml")
 	if err != nil {
 		panic(err)
 	}
-	err = json.Unmarshal(data, &resumeData)
+	err = yaml.Unmarshal(data, &resumeData)
 
 	allExps := resumeData.getExperiences()
 	allProjects := resumeData.Project.Project
